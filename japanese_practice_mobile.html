@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>カナ道場</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700;900&family=Noto+Sans+KR:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --ink: #1a1008;
+            --paper: #f5efe3;
+            --vermilion: #c0392b;
+            --gold: #c9933a;
+            --pale: #e8d5a3;
+            --mist: #d4c9b4;
+            --white: #ffffff;
+            --ok: #27ae60;
+            --ng: #c0392b;
+        }
+        
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html,
+        body {
+            height: 100%;
+        }
+        
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'Noto Sans KR', sans-serif;
+            overflow-x: hidden;
+        }
+        /* 배경 */
+        
+        #bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .fc {
+            position: absolute;
+            font-family: ‘Noto Serif JP’, serif;
+            color: rgba(26, 16, 8, .045);
+            animation: fall linear infinite;
+            user-select: none;
+        }
+        
+        @keyframes fall {
+            from {
+                transform: translateY(-100px);
+                opacity: 0
+            }
+            5% {
+                opacity: 1
+            }
+            95% {
+                opacity: 1
+            }
+            to {
+                transform: translateY(110vh);
+                opacity: 0
+            }
+        }
+        /* 화면 전환 */
+        
+        .pg {
+            display: none;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .pg.on {
+            display: flex;
+        }
+        /* 홈  */
+        
+        #pg-home {
+            min-height: 100vh;
+            flex-direction: row;
+        }
+        
+        .hl {
+            flex: 0 0 44%;
+            min-height: 100vh;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 48px 52px 56px 60px;
+            border-right: 1px solid var(–mist);
+            position: sticky;
+            top: 0;
+            overflow: hidden;
+        }
+        
+        .logo-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .stamp {
+            width: 44px;
+            height: 44px;
+            border: 2.5px solid var(–vermilion);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: ‘Noto Serif JP’, serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(–vermilion);
+            transform: rotate(-5deg);
+        }
+        
+        .logo-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .16em;
+            opacity: .35;
+        }
+        
+        .divider {
+            height: 1.5px;
+            margin-bottom: 0;
+            background: linear-gradient(90deg, transparent, var(–vermilion) 30%, var(–gold) 70%, transparent);
+            opacity: .4;
+        }
+        
+        .hero {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px 0;
+            position: relative;
+        }
+        
+        .hero-eye {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .3em;
+            text-transform: uppercase;
+            color: var(–gold);
+            margin-bottom: 20px;
+        }
+        
+        .hero-kana {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            line-height: 1;
+        }
+        
+        .hk {
+            font-family: ‘Noto Serif JP’, serif;
+            font-weight: 900;
+            font-size: clamp(90px, 11vw, 155px);
+            background: linear-gradient(160deg, var(–ink) 0%, #5a3a1a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: breathe 3s ease-in-out infinite;
+        }
+        
+        .hk:last-child {
+            animation-delay: 1.5s;
+        }
+        
+        @keyframes breathe {
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+            50% {
+                transform: translateY(-6px)
+            }
+        }
+        
+        .hk-sep {
+            font-family: ‘Noto Serif JP’, serif;
+            font-size: 34px;
+            font-weight: 300;
+            color: var(–mist);
+            margin: 0 10px;
+            -webkit-text-fill-color: var(–mist);
+            animation: none;
+        }
+        
+        .hero-sub {
+            font-family: ‘Noto Serif JP’, serif;
+            font-size: 12px;
+            letter-spacing: .22em;
+            color: rgba(26, 16, 8, .32);
+        }
+        
+        .seal {
+            position: absolute;
+            right: 0;
+            top: 44px;
+            width: 66px;
+            height: 66px;
+            border: 2.5px solid var(–vermilion);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: ‘Noto Serif JP’, serif;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(–vermilion);
+            transform: rotate(12deg);
+            opacity: .6;
+            line-height: 1.4;
+        }
+        
+        .hr {
+            flex: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 56px 60px 56px 52px;
+            overflow-y: auto;
+        }
+        
+        .sec-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: rgba(26, 16, 8, .32);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        
+        .sec-label::after {
+            content: ‘’;
+            flex: 1;
+            height: 1px;
+            background: var(–mist);
+        }
+        
+        .range-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+        
+        .rb {
+            border: 1.5px solid var(–mist);
+            border-radius: 14px;
+            padding: 22px 12px;
+            text-align: center;
+            cursor: pointer;
+            background: var(–white);
+            transition: all .2s;
+        }
+        
+        .rb:hover,
+        .rb.sel {
+            border-color: var(–ink);
+            background: var(–ink);
+        }
+        
+        .rb-kana {
+            font-family: ‘Noto Serif JP’, serif;
+            font-size: 36px;
+            color: var(–ink);
+            margin-bottom: 8px;
+        }
+        
+        .rb-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(–ink);
+        }
+        
+        .rb-sub {
+            font-size: 11px;
+            color: rgba(26, 16, 8, .38);
+            margin-top: 3px;
+        }
+        
+        .rb:hover .rb-kana,
+        .rb.sel .rb-kana,
+        .rb:hover .rb-name,
+        .rb.sel .rb-name {
+            color: var(–paper);
+            -webkit-text-fill-color: var(–paper);
+        }
+        
+        .rb:hover .rb-sub,
+        .rb.sel .rb-sub {
+            color: rgba(245, 239, 227, .45);
+        }
+        
+        .mode-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 36px;
+        }
+        
+        .mb {
+            border: 1.5px solid var(–mist);
+            border-radius: 14px;
+            padding: 24px 12px;
+            text-align: center;
+            cursor: pointer;
+            background: var(–white);
+            transition: all .2s;
+        }
+        
+        .mb:hover,
+        .mb.sel {
+            border-color: var(–ink);
+            background: var(–ink);
+        }
+        
+        .mb-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .mb-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(–ink);
+            margin-bottom: 4px;
+        }
+        
+        .mb-desc {
+            font-size: 11px;
+            color: rgba(26, 16, 8, .38);
+        }
+        
+        .mb:hover .mb-name,
+        .mb.sel .mb-name {
+            color: var(–paper);
+        }
+        
+        .mb:hover .mb-desc,
+        .mb.sel .mb-desc {
+            color: rgba(245, 239, 227, .45);
+        }
+        
+        .btn-start {
+            width: 100%;
+            padding: 22px;
+            background: var(–ink);
+            color: var(–paper);
+            border: none;
+            border-radius: 16px;
+            font-family: ‘Noto Serif JP’, serif;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            transition: transform .15s, box-shadow .15s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-start::before {
+            content: ‘’;
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, .1) 0%, transparent 60%);
+        }
+        
+        .btn-start:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(26, 16, 8, .2);
+        }
+        
+        .btn-start:active {
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .bs-kana {
+            font-size: 22px;
+            opacity: .7;
+        }
+        /* 모바일 홈 */
+        
+        @media (max-width: 800px) {
+            #pg-home {
+                flex-direction: column;
+            }
+            .hl {
+                position: static;
+                height: auto;
+                min-height: auto;
+                padding: 28px 24px 20px;
+                border-right: none;
+                border-bottom: 1px solid var(–mist);
+            }
+            .hero {
+                padding: 20px 0 12px;
+                flex: none;
+            }
+            .hk {
+                font-size: 86px;
+            }
+            .seal {
+                display: none;
+            }
+            .hr {
+                min-height: auto;
+                padding: 28px 24px 48px;
+                justify-content: flex-start;
+            }
+            .range-grid {
+                gap: 8px;
+                margin-bottom: 22px;
+            }
+            .rb {
+                padding: 14px 8px;
+            }
+            .rb-kana {
+                font-size: 26px;
+            }
+            .rb-name {
+                font-size: 11px;
+            }
+            .mode-grid {
+                gap: 8px;
+                margin-bottom: 26px;
+            }
+            .mb {
+                padding: 16px 8px;
+            }
+            .mb-icon {
+                font-size: 22px;
+                margin-bottom: 6px;
+            }
+            .mb-name {
+                font-size: 11px;
+            }
+            .btn-start {
+                padding: 18px;
+                font-size: 15px;
+            }
+        }
+        /*  퀴즈  */
+        
+        #pg-quiz {
+            min-height: 100vh;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 40px 60px;
+        }
+        
+        .quiz-top {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 28px 0 18px;
+        }
+        
+        .back {
+            font-size: 13px;
+            font-weight: 700;
+            color: rgba(26, 16, 8, .4);
+            cursor: pointer;
+            transition: color .18s;
+        }
+        
+        .back:hover {
+            color: var(–ink);
+        }
+        
+        .scores {
+            display: flex;
+            gap: 24px;
+        }
+        
+        .sc {
+            text-align: center;
+        }
+        
+        .sc-n {
+            font-family: ‘Noto Serif JP’, serif;
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 1;
+        }
+        
+        .sc-l {
+            font-size: 10px;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            opacity: .35;
+        }
+        
+        .sc-o .sc-n {
+            color: var(–ok);
+        }
+        
+        .sc-x .sc-n {
+            color: var(–ng);
+        }
+        
+        .prog {
+            width: 100%;
+            max-width: 900px;
+            height: 4px;
+            background: var(–pale);
+            border-radius: 99px;
+            overflow: hidden;
+            margin-bottom: 32px;
+        }
+        
+        .prog-bar {
+            height: 100%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(–vermilion), var(–gold));
+            transition: width .4s ease;
+        }
+        
+        .quiz-body {
+            width: 100%;
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+        
+        .q-card {
+            background: var(–white);
+            border: 1.5px solid var(–mist);
+            border-radius: 22px;
+            padding: 52px 32px 44px;
+            text-align: center;
+            position: relative;
+            min-height: 340px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .q-badge {
+            position: absolute;
+            top: 16px;
+            left: 20px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 5px;
+        }
+        
+        .badge-r {
+            background: rgba(192, 57, 43, .1);
+            color: var(–vermilion);
+        }
+        
+        .badge-s {
+            background: rgba(201, 147, 58, .1);
+            color: var(–gold);
+        }
+        
+        .timer-wrap {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            width: 40px;
+            height: 40px;
+        }
+        
+        .timer-wrap svg {
+            transform: rotate(-90deg);
+        }
+        
+        .t-bg {
+            fill: none;
+            stroke: var(–pale);
+            stroke-width: 3;
+        }
+        
+        .t-fg {
+            fill: none;
+            stroke: var(–vermilion);
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-dasharray: 100.5;
+            transition: stroke-dashoffset .1s linear;
+        }
+        
+        .q-char {
+            font-family: ‘Noto Serif JP’, serif;
+            font-size: 130px;
+            font-weight: 900;
+            line-height: 1;
+            color: var(–ink);
+            margin-bottom: 10px;
+        }
+        
+        .q-char.pop {
+            animation: kpop .28s cubic-bezier(.34, 1.56, .64, 1);
+        }
+        
+        @keyframes kpop {
+            from {
+                transform: scale(.55);
+                opacity: 0
+            }
+            to {
+                transform: scale(1);
+                opacity: 1
+            }
+        }
+        
+        .q-hint {
+            font-size: 12px;
+            color: rgba(26, 16, 8, .32);
+            letter-spacing: .1em;
+        }
+        
+        .quiz-right {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-top: 8px;
+        }
+        
+        .choices {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .cb {
+            padding: 22px 12px;
+            border: 1.5px solid var(–mist);
+            border-radius: 16px;
+            background: var(–white);
+            font-family: ‘Noto Serif JP’, serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(–ink);
+            cursor: pointer;
+            transition: all .18s cubic-bezier(.34, 1.56, .64, 1);
+        }
+        
+        .cb:hover:not(:disabled) {
+            border-color: var(–ink);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(26, 16, 8, .1);
+        }
+        
+        .cb.ok {
+            background: var(–ok);
+            border-color: var(–ok);
+            color: #fff;
+            transform: scale(1.04);
+        }
+        
+        .cb.ng {
+            background: var(–ng);
+            border-color: var(–ng);
+            color: #fff;
+            animation: shk .32s ease;
+        }
+        
+        .cb.dim {
+            opacity: .3;
+        }
+        
+        @keyframes shk {
+            0%,
+            100% {
+                transform: translateX(0)
+            }
+            30% {
+                transform: translateX(-7px)
+            }
+            70% {
+                transform: translateX(7px)
+            }
+        }
+        
+        .feedback {
+            font-size: 15px;
+            font-weight: 700;
+            text-align: center;
+            min-height: 24px;
+        }
+        
+        .feedback.ok {
+            color: var(–ok);
+        }
+        
+        .feedback.ng {
+            color: var(–ng);
+        }
+        
+        .btn-next {
+            width: 100%;
+            padding: 18px;
+            background: var(–ink);
+            color: var(–paper);
+            border: none;
+            border-radius: 14px;
+            font-family: ‘Noto Serif JP’, serif;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            cursor: pointer;
+            transition: opacity .18s;
+            display: none;
+        }
+        
+        .btn-next.on {
+            display: block;
+        }
+        
+        .btn-next:hover {
+            opacity: .82;
+        }
+        
+        @media (max-width: 800px) {
+            #pg-quiz {
+                padding: 0 20px 48px;
+            }
+            .quiz-top,
+            .prog {
+                max-width: none;
+            }
+            .quiz-body {
+                grid-template-columns: 1fr;
+                max-width: none;
+                gap: 16px;
+            }
+            .q-card {
+                min-height: 220px;
+                padding: 40px 20px 28px;
+            }
+            .q-char {
+                font-size: 90px;
+            }
+            .cb {
+                font-size: 19px;
+                padding: 17px 10px;
+            }
+        }
+        /* ════════ 결과 ════════ */
+        
+        #pg-result {
+            min-height: 100vh;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 24px;
+        }
+        
+        .result-card {
+            width: 100%;
+            max-width: 480px;
+            background: var(–white);
+            border: 1.5px solid var(–mist);
+            border-radius: 24px;
+            padding: 48px 40px;
+            text-align: center;
+            animation: fadeup .45s ease;
+        }
+        
+        @keyframes fadeup {
+            from {
+                transform: translateY(22px);
+                opacity: 0
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1
+            }
+        }
+        
+        .r-seal {
+            width: 84px;
+            height: 84px;
+            border: 3px solid var(–vermilion);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 22px;
+            font-family: ‘Noto Serif JP’, serif;
+            font-size: 30px;
+            font-weight: 900;
+            color: var(–vermilion);
+        }
+        
+        .r-title {
+            font-family: ‘Noto Serif JP’, serif;
+            font-size: 26px;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+        
+        .r-sub {
+            font-size: 13px;
+            color: rgba(26, 16, 8, .4);
+            margin-bottom: 28px;
+        }
+        
+        .r-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+        
+        .rs {
+            background: var(–paper);
+            border-radius: 12px;
+            padding: 16px 8px;
+        }
+        
+        .rs-n {
+            font-family: ‘Noto Serif JP’, serif;
+            font-size: 28px;
+            font-weight: 900;
+        }
+        
+        .rs-l {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            opacity: .38;
+            margin-top: 3px;
+        }
+        
+        .rs-ok .rs-n {
+            color: var(–ok);
+        }
+        
+        .rs-ng .rs-n {
+            color: var(–ng);
+        }
+        
+        .r-btns {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .btn-retry {
+            flex: 1;
+            padding: 16px;
+            background: var(–ink);
+            color: var(–paper);
+            border: none;
+            border-radius: 12px;
+            font-family: ‘Noto Serif JP’, serif;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            cursor: pointer;
+            transition: opacity .18s;
+        }
+        
+        .btn-retry:hover {
+            opacity: .82;
+        }
+        
+        .btn-home2 {
+            flex: 0 0 100px;
+            padding: 16px;
+            background: transparent;
+            color: var(–ink);
+            border: 1.5px solid var(–mist);
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: border-color .18s;
+        }
+        
+        .btn-home2:hover {
+            border-color: var(–ink);
+        }
+        /* 콤보 */
+        
+        .combo {
+            position: fixed;
+            top: 72px;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            background: var(–ink);
+            color: var(–paper);
+            padding: 8px 22px;
+            border-radius: 99px;
+            font-family: ‘Noto Serif JP’, serif;
+            font-size: 14px;
+            font-weight: 700;
+            z-index: 100;
+            pointer-events: none;
+            transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), opacity .3s;
+            opacity: 0;
+        }
+        
+        .combo.on {
+            transform: translateX(-50%) scale(1);
+            opacity: 1;
+        }
+        
+        .fu {
+            opacity: 0;
+            transform: translateY(16px);
+            animation: fadeup .5s ease forwards;
+        }
+        
+        .d1 {
+            animation-delay: .06s
+        }
+        
+        .d2 {
+            animation-delay: .13s
+        }
+        
+        .d3 {
+            animation-delay: .20s
+        }
+        
+        .d4 {
+            animation-delay: .27s
+        }
+        
+        .d5 {
+            animation-delay: .34s
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div id="bg"></div>
+    <div class="combo" id="combo"> 콤보!</div>
+
+    <!-- ════════ 홈 ════════ -->
+
+    <div class="pg on" id="pg-home">
+        <div class="hl">
+            <div class="logo-row fu d1">
+                <div class="stamp">道</div>
+                <div class="logo-title">カナ道場</div>
+            </div>
+            <div class="divider fu d1"></div>
+            <div class="hero fu d2">
+                <div class="hero-eye">일본어 가나 마스터</div>
+                <div class="hero-kana">
+                    <span class="hk">あ</span>
+                    <span class="hk hk-sep">·</span>
+                    <span class="hk">ア</span>
+                </div>
+                <div class="hero-sub">— カナ道場 —</div>
+                <div class="seal">カナ<br>道場</div>
+            </div>
+        </div>
+
+        <div class="hr">
+            <div class="sec-label fu d3">학습 범위 선택</div>
+            <div class="range-grid fu d3" id="rangeBtns">
+                <div class="rb sel" data-range="hira">
+                    <div class="rb-kana">あ</div>
+                    <div class="rb-name">히라가나</div>
+                    <div class="rb-sub">46자</div>
+                </div>
+                <div class="rb" data-range="kata">
+                    <div class="rb-kana">ア</div>
+                    <div class="rb-name">가타카나</div>
+                    <div class="rb-sub">46자</div>
+                </div>
+                <div class="rb" data-range="both">
+                    <div class="rb-kana">混</div>
+                    <div class="rb-name">혼합</div>
+                    <div class="rb-sub">92자</div>
+                </div>
+            </div>
+            <div class="sec-label fu d4">학습 모드 선택</div>
+            <div class="mode-grid fu d4" id="modeBtns">
+                <div class="mb sel" data-mode="read">
+                    <div class="mb-icon">👁️</div>
+                    <div class="mb-name">보고 읽기</div>
+                    <div class="mb-desc">문자 → 발음</div>
+                </div>
+                <div class="mb" data-mode="listen">
+                    <div class="mb-icon">🔤</div>
+                    <div class="mb-name">발음→문자</div>
+                    <div class="mb-desc">발음 → 문자</div>
+                </div>
+                <div class="mb" data-mode="speed">
+                    <div class="mb-icon">⚡</div>
+                    <div class="mb-name">스피드</div>
+                    <div class="mb-desc">시간 제한 도전</div>
+                </div>
+            </div>
+            <button class="btn-start fu d5" id="btnStart">
+      <span class="bs-kana">始</span>학습 시작하기<span class="bs-kana">→</span>
+    </button>
+        </div>
+    </div>
+
+    <!-- ════════ 퀴즈 ════════ -->
+
+    <div class="pg" id="pg-quiz">
+        <div class="quiz-top">
+            <div class="back" id="backBtn">← 홈</div>
+            <div class="scores">
+                <div class="sc sc-o">
+                    <div class="sc-n" id="scoreO">0</div>
+                    <div class="sc-l">정답</div>
+                </div>
+                <div class="sc sc-x">
+                    <div class="sc-n" id="scoreX">0</div>
+                    <div class="sc-l">오답</div>
+                </div>
+            </div>
+        </div>
+        <div class="prog">
+            <div class="prog-bar" id="progBar" style="width:0"></div>
+        </div>
+        <div class="quiz-body">
+            <div class="q-card">
+                <div class="q-badge badge-r" id="qBadge">보고 읽기</div>
+                <div class="timer-wrap" id="timerWrap" style="display:none">
+                    <svg width="40" height="40" viewBox="0 0 36 36">
+          <circle class="t-bg" cx="18" cy="18" r="16"/>
+          <circle class="t-fg" id="timerFg" cx="18" cy="18" r="16" stroke-dashoffset="0"/>
+        </svg>
+                </div>
+                <div class="q-char" id="qChar">あ</div>
+                <div class="q-hint" id="qHint">이 문자의 읽는 방법은?</div>
+            </div>
+            <div class="quiz-right">
+                <div class="choices" id="choices"></div>
+                <div class="feedback" id="feedback"></div>
+                <button class="btn-next" id="btnNext">다음 문제 →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 결과  -->
+
+    <div class="pg" id="pg-result">
+        <div class="result-card">
+            <div class="r-seal" id="rSeal">優</div>
+            <div class="r-title" id="rTitle">훌륭해요!</div>
+            <div class="r-sub" id="rSub">퀴즈를 완료했습니다</div>
+            <div class="r-stats">
+                <div class="rs rs-ok">
+                    <div class="rs-n" id="rO">0</div>
+                    <div class="rs-l">정답</div>
+                </div>
+                <div class="rs">
+                    <div class="rs-n" id="rT">0</div>
+                    <div class="rs-l">총 문제</div>
+                </div>
+                <div class="rs rs-ng">
+                    <div class="rs-n" id="rX">0</div>
+                    <div class="rs-l">오답</div>
+                </div>
+            </div>
+            <div class="r-btns">
+                <button class="btn-retry" id="btnRetry">🔄 다시 도전</button>
+                <button class="btn-home2" id="btnHome2">홈으로</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const HIRA = [{
+            c: 'あ',
+            r: 'a'
+        }, {
+            c: 'い',
+            r: 'i'
+        }, {
+            c: 'う',
+            r: 'u'
+        }, {
+            c: 'え',
+            r: 'e'
+        }, {
+            c: 'お',
+            r: 'o'
+        }, {
+            c: 'か',
+            r: 'ka'
+        }, {
+            c: 'き',
+            r: 'ki'
+        }, {
+            c: 'く',
+            r: 'ku'
+        }, {
+            c: 'け',
+            r: 'ke'
+        }, {
+            c: 'こ',
+            r: 'ko'
+        }, {
+            c: 'さ',
+            r: 'sa'
+        }, {
+            c: 'し',
+            r: 'shi'
+        }, {
+            c: 'す',
+            r: 'su'
+        }, {
+            c: 'せ',
+            r: 'se'
+        }, {
+            c: 'そ',
+            r: 'so'
+        }, {
+            c: 'た',
+            r: 'ta'
+        }, {
+            c: 'ち',
+            r: 'chi'
+        }, {
+            c: 'つ',
+            r: 'tsu'
+        }, {
+            c: 'て',
+            r: 'te'
+        }, {
+            c: 'と',
+            r: 'to'
+        }, {
+            c: 'な',
+            r: 'na'
+        }, {
+            c: 'に',
+            r: 'ni'
+        }, {
+            c: 'ぬ',
+            r: 'nu'
+        }, {
+            c: 'ね',
+            r: 'ne'
+        }, {
+            c: 'の',
+            r: 'no'
+        }, {
+            c: 'は',
+            r: 'ha'
+        }, {
+            c: 'ひ',
+            r: 'hi'
+        }, {
+            c: 'ふ',
+            r: 'fu'
+        }, {
+            c: 'へ',
+            r: 'he'
+        }, {
+            c: 'ほ',
+            r: 'ho'
+        }, {
+            c: 'ま',
+            r: 'ma'
+        }, {
+            c: 'み',
+            r: 'mi'
+        }, {
+            c: 'む',
+            r: 'mu'
+        }, {
+            c: 'め',
+            r: 'me'
+        }, {
+            c: 'も',
+            r: 'mo'
+        }, {
+            c: 'や',
+            r: 'ya'
+        }, {
+            c: 'ゆ',
+            r: 'yu'
+        }, {
+            c: 'よ',
+            r: 'yo'
+        }, {
+            c: 'ら',
+            r: 'ra'
+        }, {
+            c: 'り',
+            r: 'ri'
+        }, {
+            c: 'る',
+            r: 'ru'
+        }, {
+            c: 'れ',
+            r: 're'
+        }, {
+            c: 'ろ',
+            r: 'ro'
+        }, {
+            c: 'わ',
+            r: 'wa'
+        }, {
+            c: 'を',
+            r: 'wo'
+        }, {
+            c: 'ん',
+            r: 'n'
+        }];
+        const KATA = [{
+            c: 'ア',
+            r: 'a'
+        }, {
+            c: 'イ',
+            r: 'i'
+        }, {
+            c: 'ウ',
+            r: 'u'
+        }, {
+            c: 'エ',
+            r: 'e'
+        }, {
+            c: 'オ',
+            r: 'o'
+        }, {
+            c: 'カ',
+            r: 'ka'
+        }, {
+            c: 'キ',
+            r: 'ki'
+        }, {
+            c: 'ク',
+            r: 'ku'
+        }, {
+            c: 'ケ',
+            r: 'ke'
+        }, {
+            c: 'コ',
+            r: 'ko'
+        }, {
+            c: 'サ',
+            r: 'sa'
+        }, {
+            c: 'シ',
+            r: 'shi'
+        }, {
+            c: 'ス',
+            r: 'su'
+        }, {
+            c: 'セ',
+            r: 'se'
+        }, {
+            c: 'ソ',
+            r: 'so'
+        }, {
+            c: 'タ',
+            r: 'ta'
+        }, {
+            c: 'チ',
+            r: 'chi'
+        }, {
+            c: 'ツ',
+            r: 'tsu'
+        }, {
+            c: 'テ',
+            r: 'te'
+        }, {
+            c: 'ト',
+            r: 'to'
+        }, {
+            c: 'ナ',
+            r: 'na'
+        }, {
+            c: 'ニ',
+            r: 'ni'
+        }, {
+            c: 'ヌ',
+            r: 'nu'
+        }, {
+            c: 'ネ',
+            r: 'ne'
+        }, {
+            c: 'ノ',
+            r: 'no'
+        }, {
+            c: 'ハ',
+            r: 'ha'
+        }, {
+            c: 'ヒ',
+            r: 'hi'
+        }, {
+            c: 'フ',
+            r: 'fu'
+        }, {
+            c: 'ヘ',
+            r: 'he'
+        }, {
+            c: 'ホ',
+            r: 'ho'
+        }, {
+            c: 'マ',
+            r: 'ma'
+        }, {
+            c: 'ミ',
+            r: 'mi'
+        }, {
+            c: 'ム',
+            r: 'mu'
+        }, {
+            c: 'メ',
+            r: 'me'
+        }, {
+            c: 'モ',
+            r: 'mo'
+        }, {
+            c: 'ヤ',
+            r: 'ya'
+        }, {
+            c: 'ユ',
+            r: 'yu'
+        }, {
+            c: 'ヨ',
+            r: 'yo'
+        }, {
+            c: 'ラ',
+            r: 'ra'
+        }, {
+            c: 'リ',
+            r: 'ri'
+        }, {
+            c: 'ル',
+            r: 'ru'
+        }, {
+            c: 'レ',
+            r: 're'
+        }, {
+            c: 'ロ',
+            r: 'ro'
+        }, {
+            c: 'ワ',
+            r: 'wa'
+        }, {
+            c: 'ヲ',
+            r: 'wo'
+        }, {
+            c: 'ン',
+            r: 'n'
+        }];
+
+        // 배경
+        const bg = document.getElementById('bg');
+        const all = [...HIRA, ...KATA].map(x => x.c);
+        for (let i = 0; i < 28; i++) {
+            const d = document.createElement('div');
+            d.className = 'fc';
+            d.textContent = all[Math.floor(Math.random() * all.length)];
+            d.style.cssText = `left:${Math.random()*100}%;font-size:${22+Math.random()*52}px;animation-duration:${15+Math.random()*20}s;animation-delay:${-Math.random()*20}s`;
+            bg.appendChild(d);
+        }
+
+        // 화면 전환
+        function show(id) {
+            document.querySelectorAll('.pg').forEach(p => p.classList.remove('on'));
+            document.getElementById(id).classList.add('on');
+            window.scrollTo(0, 0);
+        }
+
+        // 홈
+        let selRange = 'hira',
+            selMode = 'read';
+        document.getElementById('rangeBtns').addEventListener('click', e => {
+            const b = e.target.closest('.rb');
+            if (!b) return;
+            document.querySelectorAll('.rb').forEach(x => x.classList.remove('sel'));
+            b.classList.add('sel');
+            selRange = b.dataset.range;
+        });
+        document.getElementById('modeBtns').addEventListener('click', e => {
+            const b = e.target.closest('.mb');
+            if (!b) return;
+            document.querySelectorAll('.mb').forEach(x => x.classList.remove('sel'));
+            b.classList.add('sel');
+            selMode = b.dataset.mode;
+        });
+        document.getElementById('btnStart').addEventListener('click', startQuiz);
+
+        // 퀴즈
+        const QCOUNT = 20;
+        let pool, queue, cur, answered, correct, wrong, combo, tid;
+
+        function getPool() {
+            return selRange === 'hira' ? [...HIRA] : selRange === 'kata' ? [...KATA] : [...HIRA, ...KATA];
+        }
+
+        function shuffle(a) {
+            return a.sort(() => Math.random() - .5);
+        }
+
+        function startQuiz() {
+            pool = shuffle(getPool());
+            queue = shuffle([...pool]).slice(0, QCOUNT);
+            answered = correct = wrong = combo = 0;
+            document.getElementById('scoreO').textContent = '0';
+            document.getElementById('scoreX').textContent = '0';
+            const badge = document.getElementById('qBadge');
+            if (selMode === 'speed') {
+                badge.textContent = '스피드';
+                badge.className = 'q-badge badge-s';
+            } else if (selMode === 'listen') {
+                badge.textContent = '발음→문자';
+                badge.className = 'q-badge badge-r';
+            } else {
+                badge.textContent = '보고 읽기';
+                badge.className = 'q-badge badge-r';
+            }
+            document.getElementById('timerWrap').style.display = selMode === 'speed' ? 'block' : 'none';
+            show('pg-quiz');
+            loadQ();
+        }
+
+        function loadQ() {
+            if (answered >= queue.length) {
+                endQuiz();
+                return;
+            }
+            cur = queue[answered];
+            const el = document.getElementById('qChar');
+            const isL = selMode === 'listen';
+            el.style.fontSize = isL ? '64px' : '130px';
+            el.style.fontFamily = isL ? "'Noto Sans KR',sans-serif" : "'Noto Serif JP',serif";
+            el.textContent = isL ? cur.r : cur.c;
+            el.classList.remove('pop');
+            void el.offsetWidth;
+            el.classList.add('pop');
+            document.getElementById('qHint').textContent = isL ? '이 발음에 해당하는 문자는?' : '이 문자의 읽는 방법은?';
+            document.getElementById('feedback').textContent = '';
+            document.getElementById('feedback').className = 'feedback';
+            document.getElementById('btnNext').classList.remove('on');
+            document.getElementById('progBar').style.width = (answered / queue.length * 100) + '%';
+            buildChoices();
+            if (selMode === 'speed') startTimer();
+        }
+
+        function buildChoices() {
+            const isL = selMode === 'listen';
+            const w4 = shuffle(pool.filter(x => isL ? x.c !== cur.c : x.r !== cur.r)).slice(0, 3);
+            const opts = shuffle([cur, ...w4]);
+            const box = document.getElementById('choices');
+            box.innerHTML = '';
+            opts.forEach(o => {
+                const b = document.createElement('button');
+                b.className = 'cb';
+                b.textContent = isL ? o.c : o.r;
+                b.dataset.v = isL ? o.c : o.r;
+                b.style.fontFamily = isL ? "'Noto Serif JP',serif" : 'inherit';
+                b.addEventListener('click', () => check(b.dataset.v, b));
+                box.appendChild(b);
+            });
+        }
+
+        function check(chosen, btn) {
+            if (tid) clearInterval(tid);
+            const isL = selMode === 'listen';
+            const ans = isL ? cur.c : cur.r;
+            document.querySelectorAll('.cb').forEach(b => {
+                b.disabled = true;
+                if (b.dataset.v === ans) b.classList.add('ok');
+            });
+            const fb = document.getElementById('feedback');
+            if (chosen === ans) {
+                correct++;
+                combo++;
+                document.getElementById('scoreO').textContent = correct;
+                fb.textContent = '✓ 정답!';
+                fb.className = 'feedback ok';
+                if (combo >= 3) showCombo(combo);
+                setTimeout(() => {
+                    answered++;
+                    loadQ();
+                }, 900);
+            } else {
+                btn.classList.remove('ok');
+                btn.classList.add('ng');
+                wrong++;
+                combo = 0;
+                document.getElementById('scoreX').textContent = wrong;
+                document.querySelectorAll('.cb').forEach(b => {
+                    if (b !== btn && b.dataset.v !== ans) b.classList.add('dim');
+                });
+                fb.textContent = `✗ 정답은 "${ans}"이에요`;
+                fb.className = 'feedback ng';
+                document.getElementById('btnNext').classList.add('on');
+                answered++;
+            }
+        }
+
+        document.getElementById('btnNext').addEventListener('click', () => {
+            document.getElementById('btnNext').classList.remove('on');
+            loadQ();
+        });
+
+        function startTimer() {
+            const fg = document.getElementById('timerFg');
+            const C = 2 * Math.PI * 16;
+            fg.style.strokeDashoffset = '0';
+            const start = Date.now(),
+                dur = 7000;
+            tid = setInterval(() => {
+                const pct = Math.max(0, 1 - (Date.now() - start) / dur);
+                fg.style.strokeDashoffset = C * (1 - pct) + '';
+                fg.style.stroke = pct > .4 ? 'var(--vermilion)' : '#e67e22';
+                if (pct <= 0) {
+                    clearInterval(tid);
+                    const ans = selMode === 'listen' ? cur.c : cur.r;
+                    document.querySelectorAll('.cb').forEach(b => {
+                        b.disabled = true;
+                        if (b.dataset.v === ans) b.classList.add('ok');
+                        else b.classList.add('dim');
+                    });
+                    wrong++;
+                    combo = 0;
+                    document.getElementById('scoreX').textContent = wrong;
+                    const fb = document.getElementById('feedback');
+                    fb.textContent = `시간 초과! 정답: "${cur.r}"`;
+                    fb.className = 'feedback ng';
+                    answered++;
+                    document.getElementById('btnNext').classList.add('on');
+                }
+            }, 50);
+        }
+
+        function showCombo(n) {
+            const el = document.getElementById('combo');
+            el.textContent = `🔥 ${n}연속 정답!`;
+            el.classList.add('on');
+            setTimeout(() => el.classList.remove('on'), 1500);
+        }
+
+        function endQuiz() {
+            document.getElementById('rO').textContent = correct;
+            document.getElementById('rX').textContent = wrong;
+            document.getElementById('rT').textContent = queue.length;
+            const pct = Math.round(correct / queue.length * 100);
+            const [seal, title, sub] = pct >= 90 ? ['優', '완벽해요!', '대단한 실력이에요:D'] : pct >= 70 ? ['良', '잘했어요!', '조금만 더 연습하면 완벽!'] : pct >= 50 ? ['可', '노력중!', '계속 연습하면 늘어요!'] : ['再', '다시 도전!', '처음부터 천천히 해봐요'];
+            document.getElementById('rSeal').textContent = seal;
+            document.getElementById('rTitle').textContent = title;
+            document.getElementById('rSub').textContent = sub;
+            show('pg-result');
+        }
+
+        document.getElementById('backBtn').addEventListener('click', () => {
+            if (tid) clearInterval(tid);
+            show('pg-home');
+        });
+        document.getElementById('btnRetry').addEventListener('click', startQuiz);
+        document.getElementById('btnHome2').addEventListener('click', () => show('pg-home'));
+    </script>
+
+</body>
+
+</html>
